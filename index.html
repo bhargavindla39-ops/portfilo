@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhargav Indla — Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            gold: '#FEC700',
+            'gold-light': '#FFF3C4',
+            'gold-dark': '#D4A800',
+            forest: '#02462E',
+            'forest-light': '#0A6B42',
+            'forest-dark': '#013320',
+            cream: '#FFFDF5',
+            'gray-50': '#FAFAFA',
+            'gray-100': '#F5F5F5',
+            'gray-200': '#E5E5E5',
+            'gray-300': '#D4D4D4',
+            'gray-500': '#737373',
+            'gray-700': '#404040',
+            'gray-900': '#171717',
+          },
+          fontFamily: {
+            inter: ['Inter', 'sans-serif'],
+          },
+          animation: {
+            'fade-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'float': 'float 6s ease-in-out infinite',
+            'scroll-infinite': 'scrollInfinite 25s linear infinite',
+            'pulse-gold': 'pulseGold 3s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="antialiased">
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500" style="background: rgba(255,253,245,0.85); backdrop-filter: blur(16px);">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-2 group">
+        <div class="w-9 h-9 rounded-lg bg-forest flex items-center justify-center group-hover:bg-forest-light transition-colors duration-300">
+          <span class="text-gold font-bold text-sm">AM</span>
+        </div>
+        <span class="font-semibold text-forest text-sm tracking-tight hidden sm:block">Alex Morgan</span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden md:flex items-center gap-8">
+        <a href="#about" class="nav-link text-xs font-medium text-gray-700 hover:text-forest tracking-wide uppercase">About</a>
+        <a href="#skills" class="nav-link text-xs font-medium text-gray-700 hover:text-forest tracking-wide uppercase">Skills</a>
+        <a href="#projects" class="nav-link text-xs font-medium text-gray-700 hover:text-forest tracking-wide uppercase">Projects</a>
+        <a href="#resume" class="nav-link text-xs font-medium text-gray-700 hover:text-forest tracking-wide uppercase">Resume</a>
+        <a href="#contact" class="bg-forest text-white text-xs font-semibold px-5 py-2.5 rounded-lg hover:bg-forest-light transition-all duration-300 hover:shadow-lg hover:shadow-forest/20">
+          Contact
+        </a>
+      </div>
+
+      <!-- Mobile Toggle -->
+      <button id="menuBtn" class="md:hidden w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors" aria-label="Toggle Menu">
+        <span class="iconify text-forest text-xl" data-icon="lucide:menu" id="menuIcon"></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed top-0 right-0 bottom-0 w-72 z-[60] bg-white shadow-2xl">
+    <div class="p-6">
+      <button id="closeMenuBtn" class="w-10 h-10 flex items-center justify-center rounded-lg hover:bg-gray-100 transition-colors mb-8 ml-auto">
+        <span class="iconify text-forest text-xl" data-icon="lucide:x"></span>
+      </button>
+      <div class="flex flex-col gap-4">
+        <a href="#about" class="mobile-link text-sm font-medium text-gray-700 hover:text-forest py-3 border-b border-gray-100 transition-colors">About</a>
+        <a href="#skills" class="mobile-link text-sm font-medium text-gray-700 hover:text-forest py-3 border-b border-gray-100 transition-colors">Skills</a>
+        <a href="#projects" class="mobile-link text-sm font-medium text-gray-700 hover:text-forest py-3 border-b border-gray-100 transition-colors">Projects</a>
+        <a href="#resume" class="mobile-link text-sm font-medium text-gray-700 hover:text-forest py-3 border-b border-gray-100 transition-colors">Resume</a>
+        <a href="#contact" class="mobile-link mt-2 bg-forest text-white text-sm font-semibold px-5 py-3 rounded-lg text-center hover:bg-forest-light transition-colors">Contact Me</a>
+      </div>
+    </div>
+  </div>
+  <div id="menuOverlay" class="fixed inset-0 bg-black/30 z-[55] hidden"></div>
+
+
+  <!-- ========== HERO SECTION ========== -->
+  <section id="hero" class="relative min-h-screen flex items-center hero-pattern pt-16 overflow-hidden">
+    <!-- Decorative elements -->
+    <div class="absolute top-32 right-10 w-64 h-64 bg-gold/10 rounded-full blur-3xl animate-float"></div>
+    <div class="absolute bottom-20 left-10 w-48 h-48 bg-forest/5 rounded-full blur-3xl animate-float" style="animation-delay: -3s;"></div>
+
+    <!-- Grid pattern -->
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(#02462E 1px, transparent 1px), linear-gradient(90deg, #02462E 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+    <div class="max-w-6xl mx-auto px-6 w-full grid lg:grid-cols-2 gap-12 items-center relative z-10">
+      <!-- Left -->
+      <div>
+        <div class="opacity-0 animate-fade-up" style="animation-delay: 0.1s;">
+          <div class="inline-flex items-center gap-2 bg-gold/15 border border-gold/30 rounded-full px-4 py-1.5 mb-6">
+            <span class="w-2 h-2 bg-gold rounded-full animate-pulse-gold"></span>
+            <span class="text-xs font-semibold text-forest tracking-wide">Available for work</span>
+          </div>
+        </div>
+
+        <h1 class="opacity-0 animate-fade-up text-5xl sm:text-6xl lg:text-7xl font-bold leading-[0.95] tracking-tighter mb-6" style="animation-delay: 0.2s;">
+          <span class="text-gradient-forest">Hi, I'm</span><br>
+          <span class="text-gradient-gold">Bhargav Indla</span>
+        </h1>
+
+        <p class="opacity-0 animate-fade-up text-base sm:text-lg text-gray-500 font-light leading-relaxed max-w-md mb-8" style="animation-delay: 0.35s;">
+          A creative full-stack developer crafting beautiful, performant web experiences that make a real impact.
+        </p>
+
+        <div class="opacity-0 animate-fade-up flex flex-wrap gap-4 mb-10" style="animation-delay: 0.5s;">
+          <a href="#projects" class="bg-forest text-white text-sm font-semibold px-7 py-3.5 rounded-xl hover:bg-forest-light transition-all duration-300 hover:shadow-xl hover:shadow-forest/20 flex items-center gap-2">
+            View My Work
+            <span class="iconify text-base" data-icon="lucide:arrow-right"></span>
+          </a>
+          <a href="#contact" class="border-2 border-forest/20 text-forest text-sm font-semibold px-7 py-3.5 rounded-xl hover:border-gold hover:bg-gold/10 transition-all duration-300">
+            Get in Touch
+          </a>
+        </div>
+
+        <div class="opacity-0 animate-fade-up flex items-center gap-6" style="animation-delay: 0.65s;">
+          <div class="flex items-center gap-3">
+            <div class="flex -space-x-2">
+              <img src="https://picsum.photos/seed/client1/40/40.jpg" class="w-8 h-8 rounded-full border-2 border-cream" alt="">
+              <img src="https://picsum.photos/seed/client2/40/40.jpg" class="w-8 h-8 rounded-full border-2 border-cream" alt="">
+              <img src="https://picsum.photos/seed/client3/40/40.jpg" class="w-8 h-8 rounded-full border-2 border-cream" alt="">
+            </div>
+            <div>
+              <p class="text-xs font-semibold text-forest">50+ Happy Clients</p>
+              <p class="text-[10px] text-gray-400">Trusted worldwide</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right - Hero Image -->
+      <div class="opacity-0 animate-fade-up relative flex justify-center" style="animation-delay: 0.4s;">
+        <div class="relative">
+          <div class="absolute -inset-4 bg-gradient-to-br from-gold/20 to-forest/10 rounded-3xl blur-2xl"></div>
+          <img src="profile.jpeg" alt="Bhargav Indla" class="relative w-72 sm:w-80 lg:w-96 h-[400px] sm:h-[480px] object-cover rounded-3xl shadow-2xl shadow-forest/10">
+
+          <!-- Floating badges -->
+          <div class="absolute -left-6 top-20 glass-card rounded-xl px-4 py-3 animate-float shadow-lg">
+            <div class="flex items-center gap-2">
+              <span class="iconify text-gold text-xl" data-icon="lucide:code-2"></span>
+              <div>
+                <p class="text-[10px] text-gray-400">Experience</p>
+                <p class="text-xs font-bold text-forest">5+ Years</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="absolute -right-4 bottom-24 glass-card rounded-xl px-4 py-3 animate-float shadow-lg" style="animation-delay: -2s;">
+            <div class="flex items-center gap-2">
+              <span class="iconify text-forest text-xl" data-icon="lucide:briefcase"></span>
+              <div>
+                <p class="text-[10px] text-gray-400">Projects</p>
+                <p class="text-xs font-bold text-forest">120+ Done</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-0 animate-fade-up" style="animation-delay: 0.9s;">
+      <span class="text-[10px] font-medium text-gray-400 tracking-widest uppercase">Scroll</span>
+      <div class="w-5 h-8 border-2 border-gray-300 rounded-full flex justify-center pt-1.5">
+        <div class="w-1 h-2 bg-gold rounded-full animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== ABOUT SECTION ========== -->
+  <section id="about" class="py-24 lg:py-32 relative">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal text-center mb-16">
+        <span class="text-[10px] font-bold text-gold-dark tracking-[0.25em] uppercase">Get to know me</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-forest tracking-tight mt-3">About Me</h2>
+        <div class="w-12 h-1 bg-gold rounded-full mx-auto mt-4"></div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Image -->
+        <div class="reveal relative">
+          <div class="absolute -inset-3 bg-gradient-to-br from-gold/15 to-forest/5 rounded-3xl"></div>
+          <img src="profile.jpeg" alt="About Bhargav" class="relative w-full h-[450px] lg:h-[550px] object-cover rounded-3xl shadow-xl">
+          <!-- Decorative corner -->
+          <div class="absolute -bottom-4 -right-4 w-24 h-24 border-2 border-gold/40 rounded-2xl"></div>
+          <div class="absolute -top-4 -left-4 w-16 h-16 border-2 border-forest/20 rounded-xl"></div>
+        </div>
+
+        <!-- Bio -->
+        <div class="reveal">
+          <h3 class="text-2xl font-bold text-forest tracking-tight mb-4">
+            Crafting Digital Experiences <br>
+            <span class="text-gradient-gold">Since 2019</span>
+          </h3>
+          <p class="text-gray-500 font-light leading-relaxed mb-6">
+            I'm a passionate full-stack developer based in San Francisco, specializing in building responsive, accessible, and performant web applications. With over 5 years of professional experience, I've worked with startups and established companies to bring their digital visions to life.
+          </p>
+          <p class="text-gray-500 font-light leading-relaxed mb-8">
+            My approach combines clean code with thoughtful design. I believe great software isn't just about functionality — it's about creating experiences that people genuinely enjoy using. When I'm not coding, you'll find me hiking trails, reading sci-fi novels, or experimenting with new cooking recipes.
+          </p>
+
+          <!-- Quick stats -->
+          <div class="grid grid-cols-3 gap-6 mb-8">
+            <div class="text-center p-4 rounded-2xl bg-white shadow-sm border border-gray-100">
+              <p class="text-2xl font-bold text-forest">5+</p>
+              <p class="text-[10px] text-gray-400 font-medium tracking-wide uppercase mt-1">Years Exp</p>
+            </div>
+            <div class="text-center p-4 rounded-2xl bg-white shadow-sm border border-gray-100">
+              <p class="text-2xl font-bold text-forest">120+</p>
+              <p class="text-[10px] text-gray-400 font-medium tracking-wide uppercase mt-1">Projects</p>
+            </div>
+            <div class="text-center p-4 rounded-2xl bg-white shadow-sm border border-gray-100">
+              <p class="text-2xl font-bold text-forest">50+</p>
+              <p class="text-[10px] text-gray-400 font-medium tracking-wide uppercase mt-1">Clients</p>
+            </div>
+          </div>
+
+          <a href="#contact" class="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-forest-light transition-colors group">
+            Let's work together
+            <span class="iconify group-hover:translate-x-1 transition-transform" data-icon="lucide:arrow-right"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== SKILLS SECTION ========== -->
+  <section id="skills" class="py-24 lg:py-32 bg-white relative overflow-hidden">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-forest/10 to-transparent"></div>
+    <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-forest/10 to-transparent"></div>
+
+    <!-- Decorative -->
+    <div class="absolute top-20 right-0 w-72 h-72 bg-gold/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 left-0 w-56 h-56 bg-forest/3 rounded-full blur-3xl"></div>
+
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+      <div class="reveal text-center mb-16">
+        <span class="text-[10px] font-bold text-gold-dark tracking-[0.25em] uppercase">What I do best</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-forest tracking-tight mt-3">Skills & Expertise</h2>
+        <div class="w-12 h-1 bg-gold rounded-full mx-auto mt-4"></div>
+      </div>
+
+      <!-- Skill Cards Grid -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <!-- Card 1 -->
+        <div class="reveal glass-card rounded-2xl p-6 hover:shadow-xl hover:shadow-forest/5 transition-all duration-500 group">
+          <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center mb-5 group-hover:bg-gold/25 transition-colors">
+            <span class="iconify text-gold-dark text-2xl" data-icon="lucide:layout"></span>
+          </div>
+          <h3 class="text-base font-bold text-forest mb-2">Frontend Development</h3>
+          <p class="text-sm text-gray-500 font-light leading-relaxed">Building responsive, pixel-perfect interfaces with React, Vue.js, and modern CSS frameworks.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="reveal glass-card rounded-2xl p-6 hover:shadow-xl hover:shadow-forest/5 transition-all duration-500 group" style="transition-delay: 0.1s;">
+          <div class="w-12 h-12 rounded-xl bg-forest/10 flex items-center justify-center mb-5 group-hover:bg-forest/15 transition-colors">
+            <span class="iconify text-forest text-2xl" data-icon="lucide:server"></span>
+          </div>
+          <h3 class="text-base font-bold text-forest mb-2">Backend Development</h3>
+          <p class="text-sm text-gray-500 font-light leading-relaxed">Designing robust APIs and server architectures with Node.js, Python, and PostgreSQL.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="reveal glass-card rounded-2xl p-6 hover:shadow-xl hover:shadow-forest/5 transition-all duration-500 group" style="transition-delay: 0.2s;">
+          <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center mb-5 group-hover:bg-gold/25 transition-colors">
+            <span class="iconify text-gold-dark text-2xl" data-icon="lucide:palette"></span>
+          </div>
+          <h3 class="text-base font-bold text-forest mb-2">UI/UX Design</h3>
+          <p class="text-sm text-gray-500 font-light leading-relaxed">Creating intuitive user experiences with Figma, focusing on accessibility and delight.</p>
+        </div>
+        <!-- Card 4 -->
+        <div class="reveal glass-card rounded-2xl p-6 hover:shadow-xl hover:shadow-forest/5 transition-all duration-500 group">
+          <div class="w-12 h-12 rounded-xl bg-forest/10 flex items-center justify-center mb-5 group-hover:bg-forest/15 transition-colors">
+            <span class="iconify text-forest text-2xl" data-icon="lucide:smartphone"></span>
+          </div>
+          <h3 class="text-base font-bold text-forest mb-2">Mobile Development</h3>
+          <p class="text-sm text-gray-500 font-light leading-relaxed">Cross-platform mobile apps using React Native and Flutter for iOS and Android.</p>
+        </div>
+        <!-- Card 5 -->
+        <div class="reveal glass-card rounded-2xl p-6 hover:shadow-xl hover:shadow-forest/5 transition-all duration-500 group" style="transition-delay: 0.1s;">
+          <div class="w-12 h-12 rounded-xl bg-gold/15 flex items-center justify-center mb-5 group-hover:bg-gold/25 transition-colors">
+            <span class="iconify text-gold-dark text-2xl" data-icon="lucide:cloud"></span>
+          </div>
+          <h3 class="text-base font-bold text-forest mb-2">Cloud & DevOps</h3>
+          <p class="text-sm text-gray-500 font-light leading-relaxed">Deploying and managing applications on AWS, Docker, and CI/CD pipelines.</p>
+        </div>
+        <!-- Card 6 -->
+        <div class="reveal glass-card rounded-2xl p-6 hover:shadow-xl hover:shadow-forest/5 transition-all duration-500 group" style="transition-delay: 0.2s;">
+          <div class="w-12 h-12 rounded-xl bg-forest/10 flex items-center justify-center mb-5 group-hover:bg-forest/15 transition-colors">
+            <span class="iconify text-forest text-2xl" data-icon="lucide:database"></span>
+          </div>
+          <h3 class="text-base font-bold text-forest mb-2">Database Design</h3>
+          <p class="text-sm text-gray-500 font-light leading-relaxed">Optimizing data models and queries across SQL and NoSQL database systems.</p>
+        </div>
+      </div>
+
+      <!-- Tech Stack Bar -->
+      <div class="reveal">
+        <p class="text-xs font-bold text-gray-400 tracking-widest uppercase text-center mb-6">Technologies I Work With</p>
+        <div class="relative overflow-hidden py-2">
+          <div class="flex gap-8 animate-scroll-infinite whitespace-nowrap">
+            <!-- Repeat twice for seamless scroll -->
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:react"></span> React</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:vue"></span> Vue.js</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:javascript"></span> JavaScript</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:typescript-icon"></span> TypeScript</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:nodejs-icon"></span> Node.js</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:python"></span> Python</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:tailwindcss-icon"></span> Tailwind</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:postgresql"></span> PostgreSQL</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:docker-icon"></span> Docker</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:aws"></span> AWS</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:figma"></span> Figma</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:git-icon"></span> Git</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:react"></span> React</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:vue"></span> Vue.js</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:javascript"></span> JavaScript</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:typescript-icon"></span> TypeScript</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:nodejs-icon"></span> Node.js</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:python"></span> Python</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:tailwindcss-icon"></span> Tailwind</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:postgresql"></span> PostgreSQL</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:docker-icon"></span> Docker</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:aws"></span> AWS</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:figma"></span> Figma</span>
+            <span class="flex items-center gap-2 text-sm text-gray-400"><span class="iconify text-lg" data-icon="logos:git-icon"></span> Git</span>
+          </div>
+          <!-- Fade edges -->
+          <div class="absolute left-0 top-0 bottom-0 w-20 bg-gradient-to-r from-white to-transparent z-10"></div>
+          <div class="absolute right-0 top-0 bottom-0 w-20 bg-gradient-to-l from-white to-transparent z-10"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== PROJECTS SECTION ========== -->
+  <section id="projects" class="py-24 lg:py-32 relative">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal text-center mb-16">
+        <span class="text-[10px] font-bold text-gold-dark tracking-[0.25em] uppercase">Selected work</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-forest tracking-tight mt-3">Featured Projects</h2>
+        <div class="w-12 h-1 bg-gold rounded-full mx-auto mt-4"></div>
+      </div>
+
+      <!-- Project Grid -->
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Project 1 - Large -->
+        <div class="reveal project-card md:col-span-2 group relative rounded-3xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer">
+          <div class="grid md:grid-cols-2">
+            <div class="overflow-hidden h-64 md:h-auto">
+              <img src="https://picsum.photos/seed/project1/800/600.jpg" alt="E-Commerce Platform" class="project-img w-full h-full object-cover transition-transform duration-700">
+            </div>
+            <div class="p-8 md:p-10 flex flex-col justify-center">
+              <div class="flex items-center gap-2 mb-4">
+                <span class="text-[10px] font-bold text-gold-dark tracking-widest uppercase bg-gold/15 px-3 py-1 rounded-full">Featured</span>
+                <span class="text-[10px] font-medium text-gray-400 tracking-wide">2024</span>
+              </div>
+              <h3 class="text-xl font-bold text-forest mb-3 group-hover:text-forest-light transition-colors">ShopFlow — E-Commerce Platform</h3>
+              <p class="text-sm text-gray-500 font-light leading-relaxed mb-6">A full-featured e-commerce platform with real-time inventory management, AI-powered recommendations, and seamless payment integration. Built for scale with 10,000+ daily active users.</p>
+              <div class="flex flex-wrap gap-2 mb-6">
+                <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">React</span>
+                <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">Node.js</span>
+                <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">PostgreSQL</span>
+                <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">Stripe</span>
+              </div>
+              <div class="flex items-center gap-4">
+                <a href="#" class="inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-forest-light transition-colors group/link">
+                  Live Demo
+                  <span class="iconify group-hover/link:translate-x-1 transition-transform" data-icon="lucide:external-link"></span>
+                </a>
+                <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-gray-400 hover:text-forest transition-colors">
+                  <span class="iconify" data-icon="lucide:github"></span>
+                  Code
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="reveal project-card group relative rounded-3xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer">
+          <div class="overflow-hidden h-56">
+            <img src="https://picsum.photos/seed/project2/600/400.jpg" alt="Task Manager App" class="project-img w-full h-full object-cover transition-transform duration-700">
+          </div>
+          <div class="p-7">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-[10px] font-medium text-gray-400 tracking-wide">2024</span>
+            </div>
+            <h3 class="text-lg font-bold text-forest mb-2 group-hover:text-forest-light transition-colors">TaskBuddy — Project Manager</h3>
+            <p class="text-sm text-gray-500 font-light leading-relaxed mb-5">Collaborative task management with real-time updates, Kanban boards, and team analytics dashboard.</p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">Vue.js</span>
+              <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">Firebase</span>
+              <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">Tailwind</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-forest-light transition-colors group/link">
+                Live Demo <span class="iconify group-hover/link:translate-x-1 transition-transform" data-icon="lucide:external-link"></span>
+              </a>
+              <a href="#" class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-400 hover:text-forest transition-colors">
+                <span class="iconify" data-icon="lucide:github"></span> Code
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="reveal project-card group relative rounded-3xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer">
+          <div class="overflow-hidden h-56">
+            <img src="https://picsum.photos/seed/project3/600/400.jpg" alt="Fitness Tracker" class="project-img w-full h-full object-cover transition-transform duration-700">
+          </div>
+          <div class="p-7">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-[10px] font-medium text-gray-400 tracking-wide">2023</span>
+            </div>
+            <h3 class="text-lg font-bold text-forest mb-2 group-hover:text-forest-light transition-colors">FitPulse — Fitness Tracker</h3>
+            <p class="text-sm text-gray-500 font-light leading-relaxed mb-5">Mobile-first fitness tracking app with workout plans, progress charts, and social challenges.</p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">React Native</span>
+              <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">Python</span>
+              <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">MongoDB</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-forest-light transition-colors group/link">
+                Live Demo <span class="iconify group-hover/link:translate-x-1 transition-transform" data-icon="lucide:external-link"></span>
+              </a>
+              <a href="#" class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-400 hover:text-forest transition-colors">
+                <span class="iconify" data-icon="lucide:github"></span> Code
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="reveal project-card group relative rounded-3xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer">
+          <div class="overflow-hidden h-56">
+            <img src="https://picsum.photos/seed/project4weather/600/400.jpg" alt="Weather Dashboard" class="project-img w-full h-full object-cover transition-transform duration-700">
+          </div>
+          <div class="p-7">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-[10px] font-medium text-gray-400 tracking-wide">2023</span>
+            </div>
+            <h3 class="text-lg font-bold text-forest mb-2 group-hover:text-forest-light transition-colors">SkyView — Weather Dashboard</h3>
+            <p class="text-sm text-gray-500 font-light leading-relaxed mb-5">Beautiful weather visualization with 7-day forecasts, animated maps, and location-based alerts.</p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">TypeScript</span>
+              <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">D3.js</span>
+              <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">REST API</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-forest-light transition-colors group/link">
+                Live Demo <span class="iconify group-hover/link:translate-x-1 transition-transform" data-icon="lucide:external-link"></span>
+              </a>
+              <a href="#" class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-400 hover:text-forest transition-colors">
+                <span class="iconify" data-icon="lucide:github"></span> Code
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5 -->
+        <div class="reveal project-card group relative rounded-3xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer">
+          <div class="overflow-hidden h-56">
+            <img src="https://picsum.photos/seed/project5blog/600/400.jpg" alt="Blog Platform" class="project-img w-full h-full object-cover transition-transform duration-700">
+          </div>
+          <div class="p-7">
+            <div class="flex items-center gap-2 mb-3">
+              <span class="text-[10px] font-medium text-gray-400 tracking-wide">2023</span>
+            </div>
+            <h3 class="text-lg font-bold text-forest mb-2 group-hover:text-forest-light transition-colors">InkWell — Blog Platform</h3>
+            <p class="text-sm text-gray-500 font-light leading-relaxed mb-5">Markdown-based blogging platform with SEO optimization, analytics, and a built-in CMS for writers.</p>
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">Next.js</span>
+              <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">MDX</span>
+              <span class="text-[10px] font-medium text-forest bg-forest/8 px-3 py-1 rounded-full">Vercel</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <a href="#" class="inline-flex items-center gap-1.5 text-sm font-semibold text-forest hover:text-forest-light transition-colors group/link">
+                Live Demo <span class="iconify group-hover/link:translate-x-1 transition-transform" data-icon="lucide:external-link"></span>
+              </a>
+              <a href="#" class="inline-flex items-center gap-1.5 text-sm font-medium text-gray-400 hover:text-forest transition-colors">
+                <span class="iconify" data-icon="lucide:github"></span> Code
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== RESUME SECTION ========== -->
+  <section id="resume" class="py-24 lg:py-32 bg-forest relative overflow-hidden">
+    <!-- Decorative -->
+    <div class="absolute top-10 right-10 w-72 h-72 bg-gold/10 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-10 left-10 w-56 h-56 bg-gold/5 rounded-full blur-3xl"></div>
+    <div class="absolute inset-0 opacity-[0.03]" style="background-image: linear-gradient(rgba(254,199,0,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(254,199,0,0.5) 1px, transparent 1px); background-size: 60px 60px;"></div>
+
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+      <div class="reveal max-w-2xl mx-auto text-center">
+        <span class="text-[10px] font-bold text-gold tracking-[0.25em] uppercase">Download</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white tracking-tight mt-3 mb-4">My Resume</h2>
+        <p class="text-sm text-white/60 font-light leading-relaxed mb-10">
+          Want to know more about my professional background, education, and achievements? Download my complete resume for all the details.
+        </p>
+
+        <a href="bresume.pdf" id="resumeBtn" download class="inline-flex items-center gap-3 bg-gold text-forest-dark text-sm font-bold px-8 py-4 rounded-xl hover:bg-gold-dark transition-all duration-300 hover:shadow-xl hover:shadow-gold/20 group animate-pulse-gold">
+          <span class="iconify text-xl" data-icon="lucide:download"></span>
+          Download Resume (PDF)
+          <span class="iconify group-hover:translate-y-0.5 transition-transform" data-icon="lucide:arrow-down"></span>
+        </a>
+
+        <div class="flex items-center justify-center gap-8 mt-12 text-white/40">
+          <div class="flex items-center gap-2">
+            <span class="iconify text-base" data-icon="lucide:file-text"></span>
+            <span class="text-xs">PDF Format</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="iconify text-base" data-icon="lucide:shield-check"></span>
+            <span class="text-xs">Updated Jan 2025</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="iconify text-base" data-icon="lucide:hard-drive"></span>
+            <span class="text-xs">245 KB</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== CONTACT SECTION ========== -->
+  <section id="contact" class="py-24 lg:py-32 relative">
+    <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/30 to-transparent"></div>
+
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="reveal text-center mb-16">
+        <span class="text-[10px] font-bold text-gold-dark tracking-[0.25em] uppercase">Let's connect</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-forest tracking-tight mt-3">Get In Touch</h2>
+        <div class="w-12 h-1 bg-gold rounded-full mx-auto mt-4"></div>
+        <p class="text-sm text-gray-500 font-light mt-4 max-w-md mx-auto">Have a project in mind or just want to say hello? I'd love to hear from you. Drop me a message and I'll get back within 24 hours.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-5 gap-10">
+        <!-- Contact Info Cards -->
+        <div class="lg:col-span-2 flex flex-col gap-5">
+          <div class="reveal glass-card rounded-2xl p-6 flex items-start gap-4 hover:shadow-lg transition-all duration-300 group">
+            <div class="w-11 h-11 rounded-xl bg-gold/15 flex items-center justify-center shrink-0 group-hover:bg-gold/25 transition-colors">
+              <span class="iconify text-gold-dark text-lg" data-icon="lucide:mail"></span>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-forest mb-1">Email</p>
+              <a href="mailto:bhargavindla39@gmail.com" class="text-sm text-gray-500 hover:text-forest transition-colors">bhargavindla39@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="reveal glass-card rounded-2xl p-6 flex items-start gap-4 hover:shadow-lg transition-all duration-300 group">
+            <div class="w-11 h-11 rounded-xl bg-forest/10 flex items-center justify-center shrink-0 group-hover:bg-forest/15 transition-colors">
+              <span class="iconify text-forest text-lg" data-icon="lucide:phone"></span>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-forest mb-1">Phone</p>
+              <a href="tel:+919346321123" class="text-sm text-gray-500 hover:text-forest transition-colors">+91 9346321123</a>
+            </div>
+          </div>
+
+          <div class="reveal glass-card rounded-2xl p-6 flex items-start gap-4 hover:shadow-lg transition-all duration-300 group">
+            <div class="w-11 h-11 rounded-xl bg-gold/15 flex items-center justify-center shrink-0 group-hover:bg-gold/25 transition-colors">
+              <span class="iconify text-gold-dark text-lg" data-icon="lucide:map-pin"></span>
+            </div>
+            <div>
+              <p class="text-xs font-bold text-forest mb-1">Location</p>
+              <p class="text-sm text-gray-500">Vijayawada, Andhra Pradesh</p>
+            </div>
+          </div>
+
+          <!-- Social Links -->
+          <div class="reveal flex items-center gap-3 mt-2">
+            <a href="#" class="w-10 h-10 rounded-xl bg-forest/8 flex items-center justify-center hover:bg-forest hover:text-white text-forest transition-all duration-300">
+              <span class="iconify text-lg" data-icon="lucide:github"></span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-forest/8 flex items-center justify-center hover:bg-forest hover:text-white text-forest transition-all duration-300">
+              <span class="iconify text-lg" data-icon="lucide:linkedin"></span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-forest/8 flex items-center justify-center hover:bg-forest hover:text-white text-forest transition-all duration-300">
+              <span class="iconify text-lg" data-icon="lucide:twitter"></span>
+            </a>
+            <a href="#" class="w-10 h-10 rounded-xl bg-forest/8 flex items-center justify-center hover:bg-forest hover:text-white text-forest transition-all duration-300">
+              <span class="iconify text-lg" data-icon="lucide:dribbble"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="reveal lg:col-span-3">
+          <form id="contactForm" class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100">
+            <div class="grid sm:grid-cols-2 gap-5 mb-5">
+              <div>
+                <label for="name" class="block text-xs font-semibold text-forest mb-2">Full Name</label>
+                <input type="text" id="name" placeholder="John Doe" required
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all">
+              </div>
+              <div>
+                <label for="email" class="block text-xs font-semibold text-forest mb-2">Email Address</label>
+                <input type="email" id="email" placeholder="john@example.com" required
+                  class="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all">
+              </div>
+            </div>
+            <div class="mb-5">
+              <label for="subject" class="block text-xs font-semibold text-forest mb-2">Subject</label>
+              <input type="text" id="subject" placeholder="Project Inquiry" required
+                class="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all">
+            </div>
+            <div class="mb-6">
+              <label for="message" class="block text-xs font-semibold text-forest mb-2">Message</label>
+              <textarea id="message" rows="5" placeholder="Tell me about your project..." required
+                class="w-full px-4 py-3 rounded-xl bg-cream border border-gray-200 text-sm text-gray-900 placeholder:text-gray-400 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 transition-all resize-none"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-forest text-white text-sm font-semibold py-3.5 rounded-xl hover:bg-forest-light transition-all duration-300 hover:shadow-lg hover:shadow-forest/20 flex items-center justify-center gap-2">
+              <span class="iconify" data-icon="lucide:send"></span>
+              Send Message
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="bg-forest-dark text-white/70 py-16 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-[0.02]" style="background-image: linear-gradient(rgba(254,199,0,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(254,199,0,0.5) 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+    <div class="max-w-6xl mx-auto px-6 relative z-10">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <!-- Brand -->
+        <div class="sm:col-span-2 lg:col-span-1">
+          <div class="flex items-center gap-2 mb-4">
+            <div class="w-9 h-9 rounded-lg bg-gold flex items-center justify-center">
+              <span class="text-forest-dark font-bold text-sm">AM</span>
+            </div>
+            <span class="font-semibold text-white text-sm">Alex Morgan</span>
+          </div>
+          <p class="text-sm font-light leading-relaxed text-white/50 mb-4">Building beautiful digital experiences that make a difference.</p>
+          <div class="flex items-center gap-3">
+            <a href="#" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-gold hover:text-forest-dark transition-all duration-300 text-white/50">
+              <span class="iconify text-sm" data-icon="lucide:github"></span>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-gold hover:text-forest-dark transition-all duration-300 text-white/50">
+              <span class="iconify text-sm" data-icon="lucide:linkedin"></span>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-gold hover:text-forest-dark transition-all duration-300 text-white/50">
+              <span class="iconify text-sm" data-icon="lucide:twitter"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-xs font-bold text-white tracking-widest uppercase mb-4">Navigation</h4>
+          <ul class="space-y-3">
+            <li><a href="#about" class="text-sm text-white/50 hover:text-gold transition-colors">About</a></li>
+            <li><a href="#skills" class="text-sm text-white/50 hover:text-gold transition-colors">Skills</a></li>
+            <li><a href="#projects" class="text-sm text-white/50 hover:text-gold transition-colors">Projects</a></li>
+            <li><a href="#resume" class="text-sm text-white/50 hover:text-gold transition-colors">Resume</a></li>
+            <li><a href="#contact" class="text-sm text-white/50 hover:text-gold transition-colors">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Services -->
+        <div>
+          <h4 class="text-xs font-bold text-white tracking-widest uppercase mb-4">Services</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="text-sm text-white/50 hover:text-gold transition-colors">Web Development</a></li>
+            <li><a href="#" class="text-sm text-white/50 hover:text-gold transition-colors">UI/UX Design</a></li>
+            <li><a href="#" class="text-sm text-white/50 hover:text-gold transition-colors">Mobile Apps</a></li>
+            <li><a href="#" class="text-sm text-white/50 hover:text-gold transition-colors">Consulting</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="text-xs font-bold text-white tracking-widest uppercase mb-4">Contact</h4>
+          <ul class="space-y-3">
+            <li class="flex items-center gap-2 text-sm text-white/50">
+              <span class="iconify text-gold text-sm" data-icon="lucide:mail"></span>
+              bhargavindla39@gmail.com
+            </li>
+            <li class="flex items-center gap-2 text-sm text-white/50">
+              <span class="iconify text-gold text-sm" data-icon="lucide:phone"></span>
+              +91 9346321123
+            </li>
+            <li class="flex items-center gap-2 text-sm text-white/50">
+              <span class="iconify text-gold text-sm" data-icon="lucide:map-pin"></span>
+              vijayawada, Andhra Pradesh
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div class="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-white/40">
+          &copy; <span id="year"></span> Bhargav Indla. All rights reserved.
+        </p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="text-xs text-white/40 hover:text-gold transition-colors">Privacy Policy</a>
+          <a href="#" class="text-xs text-white/40 hover:text-gold transition-colors">Terms of Service</a>
+          <a href="#hero" class="w-8 h-8 rounded-lg bg-white/10 flex items-center justify-center hover:bg-gold hover:text-forest-dark transition-all duration-300 text-white/50">
+            <span class="iconify text-sm" data-icon="lucide:arrow-up"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ========== TOAST NOTIFICATION ========== -->
+  <div id="toast" class="toast fixed bottom-6 right-6 z-[70] bg-forest text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 max-w-sm">
+    <div class="w-8 h-8 rounded-full bg-gold/20 flex items-center justify-center shrink-0">
+      <span class="iconify text-gold text-lg" data-icon="lucide:check"></span>
+    </div>
+    <div>
+      <p id="toastTitle" class="text-sm font-semibold">Success!</p>
+      <p id="toastMsg" class="text-xs text-white/70">Your message has been sent.</p>
+    </div>
+    <button id="toastClose" class="ml-2 text-white/50 hover:text-white transition-colors">
+      <span class="iconify" data-icon="lucide:x"></span>
+    </button>
+  </div>
+
+
+  <!-- ========== JAVASCRIPT ========== -->
+  <script src="script.js"></script>
+
+</body>
+</html>
